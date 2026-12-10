@@ -5,9 +5,6 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock, Calendar, Share2, Check } from 'lucide-react';
 import { blogs } from '../data/mock';
 import { blogImage } from '../lib/images';
-
-// Stable order index per blog id, so every post maps to one distinct image.
-const blogIndexById = new Map(blogs.map((b, i) => [b.id, i]));
 import Header from './Header';
 import Footer from './Footer';
 
@@ -156,7 +153,7 @@ const BlogPost = ({ blog }) => {
   };
 
   const relatedBlogs = blogs.filter((b) => b.id !== blog.id).slice(0, 3);
-  const heroImage = blogImage(blogIndexById.get(blog.id), 1400);
+  const heroImage = blogImage(blog.id, 1400);
 
   return (
     <div className="min-h-screen bg-white">
@@ -297,7 +294,7 @@ const BlogPost = ({ blog }) => {
                 <div className="relative h-40 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={blogImage(blogIndexById.get(relatedBlog.id), 700)}
+                    src={blogImage(relatedBlog.id, 700)}
                     alt={relatedBlog.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

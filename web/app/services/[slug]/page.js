@@ -2,14 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Code, FileText, ShieldCheck, RefreshCw, RotateCcw, BadgeCheck, Search,
-  ArrowLeft, ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ServiceHeroForm from "@/components/ServiceHeroForm";
 import { MetricsBand, SplitSection, OfferGrid, CheckList, FaqList, CtaBand } from "@/components/detail/Sections";
 import { services } from "@/data/services";
-import { serviceContent } from "@/data/service-content";
-import { pickImage } from "@/lib/images";
+import { serviceContent, serviceHero } from "@/data/service-content";
+import { serviceImage } from "@/lib/images";
 import { SITE_URL } from "@/lib/site";
 
 const iconMap = { Code, FileText, ShieldCheck, RefreshCw, RotateCcw, BadgeCheck, Search };
@@ -42,6 +43,14 @@ export default async function Page({ params }) {
   const content = serviceContent[slug] || {};
   const Icon = iconMap[service.icon] || FileText;
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const hero = serviceHero[slug] || {
+    badge: service.title,
+    headline: service.title,
+    accent: "",
+    intro: content.heroSubtitle || service.description,
+    formTitle: "Get a Free Assessment",
+    formSubtitle: "Tell us about your practice and we will be in touch.",
+  };
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -68,40 +77,29 @@ export default async function Page({ params }) {
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       <Header />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-16 lg:pb-20 bg-gradient-to-br from-[#003366] via-[#00294d] to-[#001a33] overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
+      {/* Hero: copy on the left, lead form on the right (stacks on mobile) */}
+      <section className="relative pt-28 pb-14 lg:pb-16 bg-gradient-to-br from-[#003366] via-[#00294d] to-[#001a33] overflow-hidden">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
           <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`, backgroundSize: "32px 32px" }}></div>
         </div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#008080]/20 rounded-full blur-3xl" aria-hidden="true"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/services" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-8 transition-colors">
-            <ArrowLeft className="w-5 h-5" /> All Services
+          <Link href="/services" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-5 transition-colors text-sm">
+            <ArrowLeft className="w-4 h-4" /> All Services
           </Link>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center">
-                  <Icon className="w-7 h-7 text-[#50C878]" />
-                </div>
-                <span className="text-white/70 font-medium">Our Services</span>
+              <div className="inline-flex items-center gap-2 bg-[#50C878]/15 ring-1 ring-[#50C878]/30 px-4 py-2 rounded-full mb-5">
+                <Icon className="w-4 h-4 text-[#50C878]" />
+                <span className="text-[#6fdc95] text-sm font-semibold">{hero.badge}</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5">{service.title}</h1>
-              <p className="text-white/80 text-lg leading-relaxed mb-8">{content.heroSubtitle || service.description}</p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/#contact" className="inline-flex items-center justify-center gap-2 bg-[#50C878] hover:bg-[#45b56a] text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105">
-                  Talk to an RCM Expert <ArrowRight className="w-5 h-5" />
-                </Link>
-                <Link href="/services" className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full transition-all duration-300">
-                  Explore All Services
-                </Link>
-              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3rem] font-bold text-white leading-[1.12] mb-5">
+                {hero.headline}{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#50C878] to-[#1fb5a8]">{hero.accent}</span>
+              </h1>
+              <p className="text-white/75 text-base leading-relaxed max-w-2xl">{hero.intro}</p>
             </div>
-            <div className="relative hidden lg:block">
-              <div className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pickImage(slug, 0)} alt={`${service.title} services`} className="w-full h-full object-cover" />
-              </div>
-            </div>
+            <ServiceHeroForm service={service.title} title={hero.formTitle} subtitle={hero.formSubtitle} />
           </div>
         </div>
       </section>
@@ -113,7 +111,7 @@ export default async function Page({ params }) {
           eyebrow="Overview"
           heading={service.title}
           paragraphs={content.intro}
-          image={pickImage(slug, 1)}
+          image={serviceImage(slug, "overview")}
           imageAlt={`${service.title} overview`}
         />
       )}
@@ -128,7 +126,7 @@ export default async function Page({ params }) {
         eyebrow="Why ClaimSphere"
         heading="Why providers choose ClaimSphere"
         items={content.whyChoose}
-        image={pickImage(slug, 2)}
+        image={serviceImage(slug, "why")}
         imageAlt="ClaimSphere RCM team"
       />
 

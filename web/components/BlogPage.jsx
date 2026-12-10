@@ -7,9 +7,6 @@ import { blogImage } from '../lib/images';
 import Header from './Header';
 import Footer from './Footer';
 
-// Stable order index per blog id, so every card maps to one distinct image.
-const blogIndexById = new Map(blogs.map((b, i) => [b.id, i]));
-
 const BlogPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -131,7 +128,7 @@ const BlogPage = () => {
                   <div className="relative h-48 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={blogImage(blogIndexById.get(blog.id), 700)}
+                      src={blogImage(blog.id, 700)}
                       alt={blog.title}
                       loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

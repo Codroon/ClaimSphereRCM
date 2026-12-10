@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 import { MetricsBand, SplitSection, OfferGrid, CheckList, FaqList, CtaBand } from "@/components/detail/Sections";
 import { specialties } from "@/data/specialties";
 import { specialtyContent } from "@/data/specialty-content";
-import { pickImage } from "@/lib/images";
+import { specialtyImage } from "@/lib/images";
 import { SITE_URL } from "@/lib/site";
 
 const iconMap = {
@@ -105,7 +105,7 @@ export default async function Page({ params }) {
             <div className="relative hidden lg:block">
               <div className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pickImage(slug, 0)} alt={`${specialty.name} billing services`} className="w-full h-full object-cover" />
+                <img src={specialtyImage(slug, "hero")} alt={`${specialty.name} billing services`} className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ export default async function Page({ params }) {
           eyebrow="Overview"
           heading={`Revenue cycle management for ${specialty.name.toLowerCase()}`}
           paragraphs={content.intro}
-          image={pickImage(slug, 1)}
+          image={specialtyImage(slug, "overview")}
           imageAlt={`${specialty.name} billing overview`}
         />
       )}
@@ -134,7 +134,7 @@ export default async function Page({ params }) {
         eyebrow="Why ClaimSphere"
         heading={`Why ${specialty.name.toLowerCase()} practices choose us`}
         items={content.whyChoose}
-        image={pickImage(slug, 2)}
+        image={specialtyImage(slug, "why")}
         imageAlt="ClaimSphere RCM specialists"
       />
 

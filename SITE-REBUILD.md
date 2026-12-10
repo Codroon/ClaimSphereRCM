@@ -88,6 +88,14 @@ Medical Coding.
 Per-page content (`web/data/service-content.js`) was authored in-house — original
 wording, structure informed by comparable industry pages, no competitor facts.
 
+**Service page hero** (client request, Dec 2026): copy on the left (service label,
+two-part headline with a highlighted ending, intro paragraph) and a lead form on
+the right (`web/components/ServiceHeroForm.jsx`: Name, Email, Phone, Average
+Monthly Collection, Message, SMS consent). Hero copy lives in `serviceHero` in
+`web/data/service-content.js`; leads post via `submitLead` tagged
+`Service Page — <service>`. Applies to the 7 service pages only; specialty pages
+keep the photo hero.
+
 ## Specialties
 
 19 specialties, each with an SSG detail page and rephrased content.
@@ -103,8 +111,19 @@ wording, structure informed by comparable industry pages, no competitor facts.
   and inline `**bold**`.
 - **Post layout** — enlarged navy hero (copy left, image right, like the detail
   pages) with the article in a wide white container below.
-- **Images** — a curated 40-image pool (`web/lib/images.js`); blogs use
-  index-based assignment (`blogImage`) so every post gets a **distinct** image.
+- **Images** — see "Images" below.
+
+## Images
+
+No photo repeats anywhere on the site (client request, Dec 2026). Every photo is
+hand-assigned to one place in `web/data/page-images.js`: the 4 home sections, 2
+per service page, 3 per specialty page (hero + overview show the specialty, the
+third is a billing/team shot), and 1 per blog post (shared by its hero, listing
+card and related card). 115 photos in total, all free-licence Unsplash.
+
+- A duplicate id throws when that file loads, so `next build` fails.
+- A page with no entry also fails the build (`web/lib/images.js`), rather than
+  silently reusing a photo. When adding a page or post, add a **new** photo id.
 
 ## Contact page
 

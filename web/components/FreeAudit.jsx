@@ -2,7 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ClipboardCheck, Search, FileBarChart } from 'lucide-react';
-import { img } from '../lib/images';
+import { homeImage } from '../lib/images';
 import { useReveal } from '../lib/useReveal';
 
 const AUDIT_POINTS = [
@@ -72,7 +72,7 @@ const FreeAudit = () => {
             <div className="relative min-h-[280px] hidden lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={img('photo-1454165804606-c3d57bc86b40', 1000)}
+                src={homeImage('freeAudit', 1000)}
                 alt="Reviewing practice financial performance during a revenue cycle audit"
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover"

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, TrendingDown, Activity } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { img } from '../lib/images';
+import { homeImage } from '../lib/images';
 import { submitLead } from '../lib/submitLead';
 import { toast } from 'sonner';
 
@@ -191,7 +191,7 @@ const Hero = () => {
               <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={img('photo-1622253692010-333f2da6031d', 900)}
+                  src={homeImage('hero', 900)}
                   alt="Healthcare provider supported by ClaimSphere RCM billing services"
                   className="w-full h-full object-cover"
                 />
