@@ -480,3 +480,72 @@ export const serviceContent = {
     ]
   }
 };
+
+// Hero copy for each service page: a label, a two-part headline (the second
+// part is highlighted), an intro paragraph, and the lead form's heading.
+// Original wording; keep claims general unless the client has verified them.
+export const serviceHero = {
+  "revenue-cycle-management": {
+    badge: "Revenue Cycle Management Services",
+    headline: "Revenue Cycle Management That Keeps",
+    accent: "Your Cash Flow Predictable",
+    intro:
+      "Revenue rarely disappears in one place. It leaks at the handoffs: a missed eligibility check at the front desk, a code that doesn't match the chart, a denial nobody had time to appeal. ClaimSphere RCM runs your whole revenue cycle as one connected process, from registration to final payment, with certified coders, daily claim follow-up and clear monthly reporting. Start with a free assessment and see where your revenue cycle is losing money.",
+    formTitle: "Get a Free RCM Assessment",
+    formSubtitle: "See where your revenue cycle is leaking cash.",
+  },
+  "medical-billing-services": {
+    badge: "Medical Billing Services",
+    headline: "Medical Billing Services That Get",
+    accent: "Claims Paid the First Time",
+    intro:
+      "Every rejected or stalled claim pushes payment further out and adds rework for your staff. Our billing specialists check each claim against payer-specific rules before it goes out, submit within one to two business days, and work every unpaid claim until it is resolved. You keep full visibility through transparent reporting while your team gets back to patients. Request a free billing review to see how much faster you could be paid.",
+    formTitle: "Get a Free Billing Review",
+    formSubtitle: "Find out how much faster your claims could be paid.",
+  },
+  "medical-billing-audit": {
+    badge: "Medical Billing Audit Services",
+    headline: "Medical Billing Audits That Find",
+    accent: "the Revenue You're Missing",
+    intro:
+      "Undercoding, missed charges and thin documentation rarely stand out on a single claim, but across a year they add up to real money and real compliance risk. Our auditors review your claims, codes and supporting documentation side by side, measure accuracy, and put a dollar figure on every gap they find. You receive a prioritized report that shows what to fix first. Start with a free audit and get a clear picture of where revenue is slipping.",
+    formTitle: "Request a Free Audit",
+    formSubtitle: "See exactly where revenue is slipping through.",
+  },
+  "eligibility-verification": {
+    badge: "Eligibility Verification Services",
+    headline: "Eligibility Verification That Stops",
+    accent: "Denials Before the Visit",
+    intro:
+      "Many claim denials start at the front desk: lapsed coverage, a wrong member ID, or a prior authorization nobody requested. We verify each patient's coverage, benefits and authorization requirements before the appointment, so problems surface while there is still time to fix them. Patients get a clearer estimate of what they will owe, and your claims start clean. Ask for a free review of your intake process.",
+    formTitle: "Get a Free Intake Review",
+    formSubtitle: "Find the front-desk gaps that lead to denials.",
+  },
+  "denial-management": {
+    badge: "Denial Management Services",
+    headline: "Denial Management That Turns",
+    accent: "Rejections Into Revenue",
+    intro:
+      "A denied claim is not lost revenue until the appeal deadline passes. Our team tracks every denial by reason code, corrects and resubmits what can be fixed, and builds documented appeals for the rest. Just as important, we trace recurring denials to their root cause and fix the process upstream, so the same denials stop coming back. Send us your details for a free analysis of the denials you could still recover.",
+    formTitle: "Get a Free Denial Analysis",
+    formSubtitle: "Learn which denials you could still recover.",
+  },
+  "credentialing-services": {
+    badge: "Credentialing & Enrollment Services",
+    headline: "Credentialing Services That Get",
+    accent: "Your Providers Billing Sooner",
+    intro:
+      "Until a provider is credentialed with a payer, their visits cannot be billed to that payer. We manage the whole process for you: payer enrollment applications, CAQH profiles, revalidations and recredentialing, with regular follow-up so no application sits unnoticed in a payer's queue. You always know where each application stands. Talk to us for a free credentialing consultation and a plan for your providers.",
+    formTitle: "Get a Free Credentialing Consult",
+    formSubtitle: "Map out the fastest path to payer enrollment.",
+  },
+  "medical-coding": {
+    badge: "Medical Coding Services",
+    headline: "Medical Coding That Captures",
+    accent: "Every Billable Service",
+    intro:
+      "Coding errors cost you in both directions: undercoding leaves earned revenue unpaid, while overcoding invites audits and takebacks. Our certified coders assign ICD-10-CM, CPT and HCPCS codes and modifiers straight from your clinical documentation, with specialty-specific knowledge and a review step before claims go out. The result is coding that is complete, accurate and defensible. Request a free coding review to check your accuracy before payers do.",
+    formTitle: "Get a Free Coding Review",
+    formSubtitle: "Check your coding accuracy before payers do.",
+  },
+};

@@ -2,7 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
-import { img } from '../lib/images';
+import { homeImage } from '../lib/images';
 import { useReveal } from '../lib/useReveal';
 
 // NOTE: these are positioning claims, not verified facts. Before launch confirm
@@ -82,7 +82,7 @@ const WhyChooseUs = () => {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-w-md mx-auto lg:ml-auto lg:mr-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={img('photo-1594824476967-48c8b964273f', 900)}
+                src={homeImage('whyChooseUs', 900)}
                 alt="Smiling healthcare provider partnered with ClaimSphere RCM"
                 loading="lazy"
                 className="w-full h-full object-cover"

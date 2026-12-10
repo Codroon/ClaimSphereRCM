@@ -3,7 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { howItWorks } from '../data/services';
-import { img } from '../lib/images';
+import { homeImage } from '../lib/images';
 import { useReveal } from '../lib/useReveal';
 
 const HowItWorks = () => {
@@ -86,7 +86,7 @@ const HowItWorks = () => {
               carrying another organization's branding or signage. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={img('photo-1521737604893-d14cc237f11d', 1200)}
+            src={homeImage('howItWorks', 1200)}
             alt="ClaimSphere RCM specialists working with a healthcare practice team"
             className="absolute inset-0 w-full h-full object-cover"
           />
