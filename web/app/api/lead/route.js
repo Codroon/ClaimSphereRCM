@@ -70,7 +70,9 @@ export async function POST(request) {
   let body;
   try {
     const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) return fail(413, "Submission is too large.");
+    if (raw.length > MAX_BODY_BYTES) {
+      return fail(413, "Your message is too long. Please shorten it and try again.");
+    }
     body = JSON.parse(raw);
   } catch {
     return fail(400, "Invalid request.");

@@ -144,8 +144,10 @@ icon is an inline SVG of the current X logo (lucide only ships the old bird).
 ## Forms & email
 
 All six lead forms (home hero, Who Are We, home contact, pricing modal,
-`/contact`, service-page hero) call `submitLead()` in `web/lib/submitLead.js`,
-which posts to `web/app/api/lead/route.js`. That route sends two emails through
+`/contact`, service-page hero) use the `useLeadForm()` hook
+(`web/lib/useLeadForm.js`), which checks the fields and then calls
+`submitLead()` in `web/lib/submitLead.js`, which posts to
+`web/app/api/lead/route.js`. That route sends two emails through
 the Resend API (email content in `web/lib/leadEmail.js`):
 
 1. **Lead notification** to the team (`LEAD_NOTIFY_TO`), listing every field,
@@ -171,6 +173,31 @@ look, edit that file and redeploy.
 
 If the notification fails the visitor sees an error toast (so they can retry or
 call); if only the confirmation fails, it is logged and the lead still counts.
+
+**What the visitor sees** (same on all six forms):
+- **Empty required field, or an email / phone that isn't valid:** a red border
+  and a message under each problem field ("Please enter your email address."),
+  the cursor jumps to the first one, and nothing is sent. Each message clears
+  as soon as that field is edited. The rules live in
+  `web/lib/leadValidation.js` and the server uses the same email and phone
+  checks.
+- **While sending:** the button shows a spinner ("Submitting..." / "Sending...")
+  and can't be pressed twice.
+- **Sent:** a green toast, "Thank you! We received your request. We'll be in
+  touch within 24 hours. A confirmation email is on its way to your inbox."
+  The form empties; the pricing pop-up also closes.
+- **Not sent:** a red toast, "Your request wasn't sent", with the reason (no
+  internet connection, server or email problem, too many tries, message too
+  long) and a **Call us** button. What they typed stays in the form.
+
+Required fields: name, email and phone on the home hero, Who Are We and
+service-page forms; name and email on the two contact forms (phone optional);
+every field on the pricing form, including specialty and at least one
+solution.
+
+**SMS consent notice:** every form collects a phone number, so every form
+shows the same notice (`SmsConsent` in `web/components/LeadFormParts.jsx`)
+just above its submit button. Change the wording there once.
 
 **Spam protection:** a hidden honeypot field (`web/components/Honeypot.jsx`,
 must be inside every form), server-side validation, and a best-effort limit of

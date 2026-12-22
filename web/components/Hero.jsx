@@ -4,9 +4,9 @@ import { ArrowRight, TrendingDown, Activity } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { homeImage } from '../lib/images';
-import { submitLead } from '../lib/submitLead';
+import { useLeadForm } from '../lib/useLeadForm';
 import Honeypot from './Honeypot';
-import { toast } from 'sonner';
+import { FieldError, SmsConsent } from './LeadFormParts';
 
 // Rotating tail for the headline. Kept short so the h1 never reflows mid-cycle.
 const ROTATING = ['Certified Experts', 'Cleaner Claims', 'Faster Payments'];
@@ -43,31 +43,11 @@ function useTypewriter(words, typeMs = 90, deleteMs = 45, holdMs = 1800) {
 
 const Hero = () => {
   const typed = useTypewriter(ROTATING);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await submitLead('Hero: Book Free Consultation', formData, e.currentTarget);
-      toast.success('Thank you! We will be in touch within 24 hours.', {
-        description: 'An RCM specialist will reach out shortly.',
-      });
-      setFormData({ name: '', email: '', phone: '' });
-    } catch {
-      toast.error('Something went wrong. Please try again.', {
-        description: 'If the issue persists, please call us directly.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const lead = useLeadForm({
+    formName: 'Hero: Book Free Consultation',
+    initialValues: { name: '', email: '', phone: '' },
+    required: ['name', 'email', 'phone'],
+  });
 
   const fieldClass =
     'w-full h-12 rounded-xl bg-white/95 border-transparent text-[#003366] placeholder:text-gray-400 focus:border-[#50C878] focus:ring-[#50C878]/30';
@@ -118,46 +98,52 @@ const Hero = () => {
             </p>
 
             {/* Lead form */}
-            <form onSubmit={handleSubmit} className="max-w-xl">
+            <form {...lead.formProps} className="max-w-xl">
               <Honeypot />
               <div className="grid sm:grid-cols-3 gap-3 mb-3">
-                <Input
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Name"
-                  required
-                  aria-label="Name"
-                  className={fieldClass}
-                />
-                <Input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Email"
-                  required
-                  aria-label="Email"
-                  className={fieldClass}
-                />
-                <Input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Phone"
-                  required
-                  aria-label="Phone"
-                  className={fieldClass}
-                />
+                <div>
+                  <Input
+                    {...lead.field('name')}
+                    placeholder="Name"
+                    required
+                    aria-label="Name"
+                    autoComplete="name"
+                    className={fieldClass}
+                  />
+                  <FieldError {...lead.errorFor('name')} dark />
+                </div>
+                <div>
+                  <Input
+                    type="email"
+                    {...lead.field('email')}
+                    placeholder="Email"
+                    required
+                    aria-label="Email"
+                    autoComplete="email"
+                    className={fieldClass}
+                  />
+                  <FieldError {...lead.errorFor('email')} dark />
+                </div>
+                <div>
+                  <Input
+                    type="tel"
+                    {...lead.field('phone')}
+                    placeholder="Phone"
+                    required
+                    aria-label="Phone"
+                    autoComplete="tel"
+                    className={fieldClass}
+                  />
+                  <FieldError {...lead.errorFor('phone')} dark />
+                </div>
               </div>
 
               <Button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={lead.isSubmitting}
                 className="group w-full h-14 bg-[#50C878] hover:bg-[#45b56a] text-white font-semibold text-base rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#50C878]/25 disabled:opacity-70"
               >
-                {isSubmitting ? (
+                {lead.isSubmitting ? (
                   <span className="flex items-center gap-2">
                     <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -173,13 +159,10 @@ const Hero = () => {
                 )}
               </Button>
 
-              <p className="text-xs text-white/45 mt-3 leading-relaxed">
-                No obligation. We reply within 24 hours. By submitting you agree to our{' '}
-                <a href="/privacy-policy" className="text-white/70 underline hover:text-white">
-                  Privacy Policy
-                </a>
-                .
+              <p className="text-xs text-white/70 font-medium mt-3">
+                No obligation. We reply within 24 hours.
               </p>
+              <SmsConsent dark className="mt-1.5" />
             </form>
           </div>
 

@@ -5,19 +5,16 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { companyInfo } from '../data/mock';
-import { toast } from 'sonner';
-import { submitLead } from '../lib/submitLead';
+import { useLeadForm } from '../lib/useLeadForm';
 import Honeypot from './Honeypot';
+import { FieldError, SmsConsent } from './LeadFormParts';
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    message: ''
+  const lead = useLeadForm({
+    formName: 'Schedule Consultation',
+    initialValues: { name: '', email: '', phone: '', company: '', message: '' },
+    required: ['name', 'email'],
   });
   const sectionRef = useRef(null);
 
@@ -37,32 +34,6 @@ const Contact = () => {
 
     return () => observer.disconnect();
   }, []);
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      await submitLead('Schedule Consultation', formData, e.currentTarget);
-
-      toast.success('Thank you! We will be in touch within 24 hours.', {
-        description: 'A member of our team will reach out shortly.',
-      });
-
-      setFormData({ name: '', email: '', phone: '', company: '', message: '' });
-    } catch (error) {
-      toast.error('Something went wrong. Please try again.', {
-        description: 'If the issue persists, please contact us directly.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   const contactInfo = [
     { icon: Phone, label: 'Call Us', value: companyInfo.phone, href: `tel:${companyInfo.phone}` },
@@ -147,88 +118,81 @@ const Contact = () => {
               <h3 className="text-2xl font-bold text-[#003366] mb-2">Schedule Your Consultation</h3>
               <p className="text-gray-600 mb-8">Fill out the form and we will get back to you within 24 hours.</p>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form {...lead.formProps} className="space-y-5">
                 <Honeypot />
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                    <label htmlFor="hc-name" className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
                     <Input
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
+                      id="hc-name"
+                      {...lead.field('name')}
                       placeholder="John Smith"
                       required
+                      autoComplete="name"
                       className="w-full h-12 rounded-xl border-gray-200 focus:border-[#008080] focus:ring-[#008080]/20"
                     />
+                    <FieldError {...lead.errorFor('name')} />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <label htmlFor="hc-email" className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
                     <Input
+                      id="hc-email"
                       type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
+                      {...lead.field('email')}
                       placeholder="john@practice.com"
                       required
+                      autoComplete="email"
                       className="w-full h-12 rounded-xl border-gray-200 focus:border-[#008080] focus:ring-[#008080]/20"
                     />
+                    <FieldError {...lead.errorFor('email')} />
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <label htmlFor="hc-phone" className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
                     <Input
+                      id="hc-phone"
                       type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
+                      {...lead.field('phone')}
                       placeholder="(555) 000-0000"
+                      autoComplete="tel"
                       className="w-full h-12 rounded-xl border-gray-200 focus:border-[#008080] focus:ring-[#008080]/20"
                     />
+                    <FieldError {...lead.errorFor('phone')} />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Practice/Company</label>
+                    <label htmlFor="hc-company" className="block text-sm font-medium text-gray-700 mb-2">Practice/Company</label>
                     <Input
-                      name="company"
-                      value={formData.company}
-                      onChange={handleInputChange}
+                      id="hc-company"
+                      {...lead.field('company')}
                       placeholder="Your Practice Name"
+                      autoComplete="organization"
                       className="w-full h-12 rounded-xl border-gray-200 focus:border-[#008080] focus:ring-[#008080]/20"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                  <label htmlFor="hc-message" className="block text-sm font-medium text-gray-700 mb-2">Message</label>
                   <Textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
+                    id="hc-message"
+                    {...lead.field('message')}
                     placeholder="Tell us about your practice and how we can help..."
                     rows={4}
+                    maxLength={5000}
                     className="w-full rounded-xl border-gray-200 focus:border-[#008080] focus:ring-[#008080]/20 resize-none"
                   />
                 </div>
 
-                {/* SMS Consent */}
-                <p className="text-xs text-gray-500 leading-relaxed">
-                  By providing your phone number and clicking submit, you agree to receive SMS
-                  messages from ClaimSphere RCM LLC. Message and data rates may apply. Message
-                  frequency varies. Reply <strong>STOP</strong> to opt out, <strong>HELP</strong>{' '}
-                  for help. View our{' '}
-                  <a href="/privacy-policy" className="text-[#008080] hover:underline">
-                    Privacy Policy
-                  </a>{' '}
-                  for more details.
-                </p>
+                <SmsConsent />
 
                 <Button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={lead.isSubmitting}
                   className="w-full h-14 bg-[#50C878] hover:bg-[#45b56a] text-white font-semibold text-lg rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-[#50C878]/30 disabled:opacity-70"
                 >
-                  {isSubmitting ? (
+                  {lead.isSubmitting ? (
                     <span className="flex items-center gap-2">
                       <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -243,10 +207,6 @@ const Contact = () => {
                     </span>
                   )}
                 </Button>
-
-                <p className="text-center text-sm text-gray-500">
-                  By submitting, you agree to our Privacy Policy and Terms of Service.
-                </p>
               </form>
             </div>
           </div>

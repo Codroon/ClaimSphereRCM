@@ -12,6 +12,7 @@
 
 import { companyInfo, SITE_URL } from "./site";
 import { services } from "../data/services";
+import { EMAIL_RE, isValidPhone } from "./leadValidation";
 
 // Every field any form sends, in the order it should appear in the
 // notification. Anything not listed here is dropped.
@@ -35,10 +36,6 @@ const FIELDS = [
 const MULTILINE = new Set(["comments", "message", "problems"]);
 
 const SERVICE_TITLES = new Set(services.map((s) => s.title));
-
-// Loose on purpose: the browser already checks type="email". This only stops
-// junk and anything that could smuggle extra recipients or headers.
-const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
 function clean(value, max, multiline) {
   if (Array.isArray(value)) value = value.join(", ");
@@ -218,7 +215,6 @@ function topicFor(lead) {
 // addresses and bare domain names (example.com).
 const LINKISH_RE =
   /(?:https?:\/\/|www\.)\S+|[^\s@]+@[^\s@]+\.[a-z]{2,}\S*|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b\S*/gi;
-const PHONE_RE = /^\+?[\d\s().-]{7,25}(?:\s*(?:x|ext\.?)\s*\d{1,6})?$/i;
 const VISITOR_TEXT_MAX = 500;
 const VISITOR_LABELS = { problems: "Challenges you selected" };
 
@@ -227,7 +223,7 @@ function visitorRows(lead) {
   return lead.fields.flatMap(({ key, label, value }) => {
     // Already validated, and it is the recipient's own address.
     if (key === "email") return [{ label, value }];
-    if (key === "phone") return PHONE_RE.test(value) ? [{ label, value }] : [];
+    if (key === "phone") return isValidPhone(value) ? [{ label, value }] : [];
     // Cut first: the link check is then never run over a very long string.
     let v = value.length > VISITOR_TEXT_MAX ? `${value.slice(0, VISITOR_TEXT_MAX).trimEnd()}…` : value;
     v = v.replace(LINKISH_RE, "[link removed]");
