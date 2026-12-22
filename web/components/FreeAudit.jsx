@@ -18,7 +18,7 @@ const FreeAudit = () => {
     <section ref={ref} className="relative py-24 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-[2rem] bg-gradient-to-br from-[#003366] to-[#00294d] overflow-hidden">
-          {/* No items-center — the columns must stretch so the photo fills
+          {/* No items-center: the columns must stretch so the photo fills
               the full height of the card. */}
           <div className="grid lg:grid-cols-2">
             {/* ---------- Copy ---------- */}
@@ -38,7 +38,7 @@ const FreeAudit = () => {
 
               <p className="text-white/70 leading-relaxed mb-8">
                 We will run a revenue cycle assessment and coding review at no cost, then show you
-                exactly what we found — including the revenue opportunities your current process is
+                exactly what we found, including the revenue opportunities your current process is
                 leaving on the table.
               </p>
 

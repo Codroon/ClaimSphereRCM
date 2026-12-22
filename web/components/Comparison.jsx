@@ -5,7 +5,7 @@ import { Building2, Star, Check, X, ArrowRight } from 'lucide-react';
 import { useReveal } from '../lib/useReveal';
 
 // NOTE: comparison claims (setup cost, pricing model, turnaround) are marketing
-// placeholders — confirm/adjust with the client before launch. The in-house
+// placeholders; confirm/adjust with the client before launch. The in-house
 // column is deliberately framed in generic cost categories rather than a
 // specific dollar figure, since that number would have to be defensible.
 const inHouse = [

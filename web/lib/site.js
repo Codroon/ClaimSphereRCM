@@ -18,6 +18,14 @@ export const companyInfo = {
   linkedin: "https://www.linkedin.com/company/claimspherercm/",
 };
 
+// Official social profiles: used for the footer icons and the JSON-LD `sameAs`.
+export const socialLinks = {
+  linkedin: "https://www.linkedin.com/company/claimspherercm/",
+  instagram: "https://www.instagram.com/claimspherercmllc/",
+  facebook: "https://www.facebook.com/share/p/1FeAsyXtLK/",
+  x: "https://x.com/ClaimSphereRCM",
+};
+
 // Organization / MedicalBusiness JSON-LD for the site root.
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -27,7 +35,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo512.png`,
   description:
-    "Trusted healthcare revenue cycle management for U.S. providers — medical billing, coding, denial management, and credentialing.",
+    "Trusted healthcare revenue cycle management for U.S. providers: medical billing, coding, denial management, and credentialing.",
   telephone: companyInfo.phone,
   email: companyInfo.email,
   address: {
@@ -38,5 +46,5 @@ export const organizationSchema = {
     postalCode: companyInfo.address.postalCode,
     addressCountry: companyInfo.address.country,
   },
-  sameAs: [companyInfo.linkedin],
+  sameAs: Object.values(socialLinks),
 };

@@ -82,7 +82,7 @@ const HowItWorks = () => {
 
         {/* ---------- Right: full-bleed image ---------- */}
         <div className="relative min-h-[320px] lg:min-h-full">
-          {/* Deliberately a neutral office/consultation photo — avoid imagery
+          {/* Deliberately a neutral office/consultation photo; avoid imagery
               carrying another organization's branding or signage. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

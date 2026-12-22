@@ -14,12 +14,12 @@ const iconMap = { Code, FileText, ShieldCheck, RefreshCw, RotateCcw, BadgeCheck,
 export const metadata = {
   title: "Medical Billing & RCM Services",
   description:
-    "Explore ClaimSphere RCM's medical billing and revenue cycle services — end-to-end RCM, billing, audits, eligibility verification, denial management, credentialing, and coding.",
+    "Explore ClaimSphere RCM's medical billing and revenue cycle services: end-to-end RCM, billing, audits, eligibility verification, denial management, credentialing, and coding.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Medical Billing & RCM Services | ClaimSphere RCM",
     description:
-      "End-to-end revenue cycle management for U.S. healthcare providers — billing, audits, eligibility, denials, credentialing, and coding.",
+      "End-to-end revenue cycle management for U.S. healthcare providers: billing, audits, eligibility, denials, credentialing, and coding.",
     url: "/services",
   },
 };

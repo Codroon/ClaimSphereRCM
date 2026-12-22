@@ -53,7 +53,7 @@ const OurServices = () => {
           <p className="text-gray-600 text-lg leading-relaxed mb-12">
             No two practices bill the same way, so we do not force one into a template. Our
             specialists shape each engagement around your payers, your software, and the targets
-            you are trying to hit — whether that is tightening operations, cutting denials, or
+            you are trying to hit, whether that is tightening operations, cutting denials, or
             freeing up cash flow.
           </p>
         </div>

@@ -3,7 +3,7 @@ import React from 'react';
 import { Target, Eye, TrendingUp } from 'lucide-react';
 import { useReveal } from '../lib/useReveal';
 
-// Deliberately compact — on the reference this is a light touch between two
+// Deliberately compact: on the reference this is a light touch between two
 // heavier sections, not a full card grid.
 const VALUES = [
   { icon: Target, title: 'Precision', description: 'Certified coders and layered claim validation.' },
@@ -34,7 +34,7 @@ const OurValues = () => {
           <div className="lg:w-1/3">
             <div className="text-[#50C878] text-sm font-semibold mb-2">Why ClaimSphere</div>
             <p className="text-white text-xl font-bold leading-snug">
-              Accuracy, accountability, and trust — the whole engagement rests on these three.
+              Accuracy, accountability, and trust. The whole engagement rests on these three.
             </p>
           </div>
 

@@ -1,14 +1,15 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { aboutContent } from '../data/mock';
-import { submitLead } from '../lib/submitLead';
+import { useLeadForm } from '../lib/useLeadForm';
+import Honeypot from './Honeypot';
+import { FieldError, SmsConsent } from './LeadFormParts';
 import { useReveal } from '../lib/useReveal';
-import { toast } from 'sonner';
 
 // Pain points the form lets a prospect self-identify. Doubles as qualifying
 // data on the lead that lands in the client's inbox.
@@ -22,41 +23,20 @@ const PROBLEMS = [
 
 const WhoAreWe = () => {
   const [ref, isVisible] = useReveal(0.1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selected, setSelected] = useState([]);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', comments: '' });
+  const lead = useLeadForm({
+    formName: 'Who Are We: Free Consultation',
+    initialValues: { name: '', email: '', phone: '', comments: '', problems: [] },
+    required: ['name', 'email', 'phone'],
+    // Ticking a problem is optional.
+    toPayload: (v) => ({ ...v, problems: v.problems.length ? v.problems.join('; ') : 'None selected' }),
+  });
+  const selected = lead.values.problems;
 
   const toggleProblem = (problem) => {
-    setSelected((prev) =>
-      prev.includes(problem) ? prev.filter((p) => p !== problem) : [...prev, problem]
+    lead.setValue(
+      'problems',
+      selected.includes(problem) ? selected.filter((p) => p !== problem) : [...selected, problem]
     );
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await submitLead('Who Are We — Free Consultation', {
-        ...formData,
-        problems: selected.length ? selected.join('; ') : 'None selected',
-      });
-      toast.success('Thank you! We will be in touch within 24 hours.', {
-        description: 'An RCM specialist will review your practice and reach out.',
-      });
-      setFormData({ name: '', email: '', phone: '', comments: '' });
-      setSelected([]);
-    } catch {
-      toast.error('Something went wrong. Please try again.', {
-        description: 'If the issue persists, please call us directly.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   const fieldClass =
@@ -93,13 +73,13 @@ const WhoAreWe = () => {
               <p>
                 Our work goes beyond pushing claims out the door. We strengthen provider-patient
                 billing communication, protect data under HIPAA-compliant handling, and give
-                leadership a clear read on where the practice actually stands financially — so your
+                leadership a clear read on where the practice actually stands financially, so your
                 team can keep its attention on patient care.
               </p>
             </div>
 
             {/* Compact credibility stats */}
-            {/* NOTE: sourced from data/mock.js — confirm with the client before launch. */}
+            {/* NOTE: sourced from data/mock.js; confirm with the client before launch. */}
             <div className="flex flex-wrap gap-8 mb-9">
               <div>
                 <div className="text-3xl font-bold text-[#003366]">{aboutContent.clientsServed}</div>
@@ -135,7 +115,8 @@ const WhoAreWe = () => {
                 What billing problems is your practice running into right now?
               </h3>
 
-              <form onSubmit={handleSubmit}>
+              <form {...lead.formProps}>
+                <Honeypot />
                 {/* Problem checkboxes */}
                 <fieldset className="mb-6">
                   <legend className="sr-only">Billing problems</legend>
@@ -172,53 +153,60 @@ const WhoAreWe = () => {
                 </fieldset>
 
                 <div className="grid sm:grid-cols-3 gap-3 mb-3">
-                  <Input
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Name"
-                    required
-                    aria-label="Name"
-                    className={fieldClass}
-                  />
-                  <Input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Email"
-                    required
-                    aria-label="Email"
-                    className={fieldClass}
-                  />
-                  <Input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Phone"
-                    required
-                    aria-label="Phone"
-                    className={fieldClass}
-                  />
+                  <div>
+                    <Input
+                      {...lead.field('name')}
+                      placeholder="Name"
+                      required
+                      aria-label="Name"
+                      autoComplete="name"
+                      className={fieldClass}
+                    />
+                    <FieldError {...lead.errorFor('name')} dark />
+                  </div>
+                  <div>
+                    <Input
+                      type="email"
+                      {...lead.field('email')}
+                      placeholder="Email"
+                      required
+                      aria-label="Email"
+                      autoComplete="email"
+                      className={fieldClass}
+                    />
+                    <FieldError {...lead.errorFor('email')} dark />
+                  </div>
+                  <div>
+                    <Input
+                      type="tel"
+                      {...lead.field('phone')}
+                      placeholder="Phone"
+                      required
+                      aria-label="Phone"
+                      autoComplete="tel"
+                      className={fieldClass}
+                    />
+                    <FieldError {...lead.errorFor('phone')} dark />
+                  </div>
                 </div>
 
                 <Textarea
-                  name="comments"
-                  value={formData.comments}
-                  onChange={handleChange}
+                  {...lead.field('comments')}
                   placeholder="Comments"
                   rows={4}
+                  maxLength={5000}
                   aria-label="Comments"
-                  className="w-full rounded-xl bg-white/95 border-transparent text-[#003366] placeholder:text-gray-400 focus:border-[#50C878] focus:ring-[#50C878]/30 resize-none mb-4"
+                  className="w-full rounded-xl bg-white/95 border-transparent text-[#003366] placeholder:text-gray-400 focus:border-[#50C878] focus:ring-[#50C878]/30 resize-none mb-3"
                 />
+
+                <SmsConsent dark className="mb-4" />
 
                 <Button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={lead.isSubmitting}
                   className="group w-full h-14 bg-[#50C878] hover:bg-[#45b56a] text-white font-semibold text-base rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#50C878]/25 disabled:opacity-70"
                 >
-                  {isSubmitting ? (
+                  {lead.isSubmitting ? (
                     <span className="flex items-center gap-2">
                       <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -234,12 +222,8 @@ const WhoAreWe = () => {
                   )}
                 </Button>
 
-                <p className="text-xs text-white/45 mt-3 leading-relaxed">
-                  By submitting you agree to our{' '}
-                  <a href="/privacy-policy" className="text-white/70 underline hover:text-white">
-                    Privacy Policy
-                  </a>
-                  . We reply within 24 hours.
+                <p className="text-xs text-white/70 font-medium mt-3">
+                  No obligation. We reply within 24 hours.
                 </p>
               </form>
             </div>

@@ -4,9 +4,15 @@
 // hand-picked per page and per slot rather than drawn from a shared pool. All are
 // free-licence Unsplash photos (images.unsplash.com, not Unsplash+).
 //
-// The duplicate check at the bottom throws when this module loads, so a repeated
-// photo fails `next build` (and shows an error in dev). When adding a page,
-// service, specialty or blog post, add a NEW photo id here; do not reuse one.
+// It also allows only one photo per photo shoot: two shots of the same set and
+// models (even cropped or mirrored differently) read as a repeat. Unsplash ids
+// start with the upload time, so photos uploaded within an hour of each other are
+// treated as one shoot.
+//
+// The check at the bottom throws when this module loads, so a repeated photo or
+// a second shot from the same shoot fails `next build` (and shows an error in
+// dev). When adding a page, service, specialty or blog post, add a NEW photo here
+// from a shoot that is not already used.
 
 // Home page sections. Listed here so no other page can reuse them.
 export const HOME_IMAGES = {
@@ -36,7 +42,7 @@ export const SERVICE_IMAGES = {
   },
   "denial-management": {
     overview: "photo-1771758249853-415175dc29b9", // stack of claim paperwork
-    why: "photo-1758876201901-68f8f413bf4c", // specialist at desk with laptop and notebook
+    why: "photo-1689848693914-7ba25d9f3334", // specialist on the phone at a computer
   },
   "credentialing-services": {
     overview: "photo-1638636241638-aef5120c5153", // framed diploma with seal
@@ -54,7 +60,7 @@ export const SPECIALTY_IMAGES = {
   "mental-health": {
     hero: "photo-1758273241086-f3585ef8c2f8", // therapist listening in a counseling session
     overview: "photo-1714976694609-6cf681844f18", // therapy session with clipboard
-    why: "photo-1758691736548-073bc97cdff4", // presenting to colleagues
+    why: "photo-1522071820081-009f0129c71c", // team working together on laptops
   },
   "home-health": {
     hero: "photo-1765896387387-0538bc9f997e", // nurse with elderly patient at home
@@ -68,8 +74,8 @@ export const SPECIALTY_IMAGES = {
   },
   "family-practice": {
     hero: "photo-1758691463354-055e4d72e5fc", // doctor with mother and son
-    overview: "photo-1758691462666-6470b740f544", // doctor with grandfather and grandson
-    why: "photo-1758691461888-b74515208d7a", // doctor typing in the office
+    overview: "photo-1576766125468-a5d48274c5b4", // parent with a toddler at the clinic
+    why: "photo-1572021335469-31706a17aaef", // coworkers reviewing work at a laptop
   },
   "primary-care": {
     hero: "photo-1631217868264-e5b90bb7e133", // doctor talking with a patient in clinic
@@ -77,9 +83,9 @@ export const SPECIALTY_IMAGES = {
     why: "photo-1519494026892-80bbd2d6fd0d", // clinic reception
   },
   "internal-medicine": {
-    hero: "photo-1758691462413-b07dee2933fe", // taking an elderly patient's blood pressure
+    hero: "photo-1581056771107-24ca5f033842", // physician talking with an inpatient
     overview: "photo-1631815590016-ebce183022ce", // physician listening with stethoscope
-    why: "photo-1758691461990-03b49d969495", // doctor writing on a patient chart
+    why: "photo-1626266061368-46a8f578ddd6", // working figures at a desk with a calculator
   },
   cardiology: {
     hero: "photo-1624727828489-a1e03b79bba8", // clinician with heart-shaped stethoscope
@@ -98,27 +104,27 @@ export const SPECIALTY_IMAGES = {
   },
   pediatrics: {
     hero: "photo-1632053002928-1919605ee6f7", // young child being examined
-    overview: "photo-1758691462284-9eeec33fb0e7", // stethoscope check on a child
+    overview: "photo-1761234852163-23f2ededd04e", // nurse comforting a young child
     why: "photo-1755189118414-14c8dacdb082", // three medical professionals
   },
   obgyn: {
     hero: "photo-1711313532327-2f47602eb6ba", // pregnant patient
     overview: "photo-1741900459435-1928471dcbcf", // ultrasound prints
-    why: "photo-1758691462651-611d730c5272", // physician at her desk
+    why: "photo-1663767117072-a97deef95956", // staff member at a desk with laptop and phone
   },
   neurology: {
-    hero: "photo-1758691463110-697a814b2033", // two doctors reviewing a brain MRI
+    hero: "photo-1738707060236-42d641096f96", // clinicians reviewing MRI images on screen
     overview: "photo-1631563019676-dade0dbdb8fc", // MRI scan series
     why: "photo-1708449903767-c4e97772c26e", // stethoscope on a calculator
   },
   oncology: {
-    hero: "photo-1758691462071-757bca955439", // doctor comforting a patient
-    overview: "photo-1763310225009-50214e3c99d9", // infusion IV line
-    why: "photo-1758691736067-b309ee3ef7b9", // team presentation in a conference room
+    hero: "photo-1763310225108-9e16920156f3", // patient in a medical cap by a window
+    overview: "photo-1576671081837-49000212a370", // infusion vials and IV fluid bottle
+    why: "photo-1541746972996-4e0b0f43e02a", // team meeting around a table
   },
   urology: {
-    hero: "photo-1758691462863-9e1b8a863140", // doctor consulting with a patient
-    overview: "photo-1784864624101-611116d9a0ae", // flexible scope used in urology procedures
+    hero: "photo-1559757175-053139280de2", // kidney model held in hand
+    overview: "photo-1639772823849-6efbd173043c", // gloved hand holding a sample tube
     why: "photo-1748609160056-7b95f30041f0", // financial data on a tablet
   },
   dental: {
@@ -127,9 +133,9 @@ export const SPECIALTY_IMAGES = {
     why: "photo-1664382953481-141e97ad9825", // walking a team through a process
   },
   gastroenterology: {
-    hero: "photo-1758691462878-6edc3d3da1be", // physician consultation
+    hero: "photo-1769029174021-b305fa92f0ae", // patient holding their stomach
     overview: "photo-1784864535284-fc27093e5863", // endoscope beside a monitor
-    why: "photo-1758691463203-cce9d415b2b5", // two doctors reviewing a tablet
+    why: "photo-1622675363311-3e1904dc1885", // team meeting with laptops
   },
   anesthesia: {
     hero: "photo-1551190822-a9333d879b1f", // surgical team in the operating room
@@ -137,9 +143,9 @@ export const SPECIALTY_IMAGES = {
     why: "photo-1688565631550-ff8aa569f71a", // clinician reviewing a monitor
   },
   "sleep-medicine": {
-    hero: "photo-1758273239813-cecda76c6c19", // patient sleeping
+    hero: "photo-1585577529540-a8095ea25427", // man asleep in bed
     overview: "photo-1613796424665-07c3ac9180c2", // fingertip pulse oximeter, as used in sleep studies
-    why: "photo-1762427907123-c7ab022a5de7", // desk with papers and calculator
+    why: "photo-1707902665498-a202981fb5ac", // desk with calculator and notebook
   },
   dme: {
     hero: "photo-1764006145420-df3006edf060", // helping a patient in a wheelchair
@@ -158,22 +164,22 @@ export const BLOG_IMAGES = {
   5: "photo-1713461983836-de0a45009424", // reducing denials: analytics and calculator
   6: "photo-1600880292203-757bb62b4baf", // outsourcing RCM: partnership
   7: "photo-1576091160550-2173dba999ef", // billing solutions: laptop and stethoscope
-  8: "photo-1666214280557-f1b5022eb634", // reliable RCM: clinicians reviewing data
+  8: "photo-1573164574572-cb89e39749b4", // reliable RCM: team at a table with laptops
   9: "photo-1579621970563-ebec7560ff3e", // long-term success: growth
-  10: "photo-1554224155-6726b3ff858f", // financial stability: accounting desk
+  10: "photo-1628348068343-c6a848d2b6dd", // financial stability: reviewing charts on a tablet
   11: "photo-1560472354-b33ff0c44a43", // billing KPIs: KPI dashboard
   12: "photo-1554224154-26032ffc0d07", // AR management: documents and calculator
   13: "photo-1450101499163-c8848c66ca85", // clean claims: writing on paperwork
   14: "photo-1768055104910-8c8d213835fb", // audit checklist: writing a checklist
-  15: "photo-1631217871099-88310a909a32", // eligibility: holding an insurance card
-  16: "photo-1758691462848-31a39258dbd8", // prior authorization: doctor on the phone
-  17: "photo-1652787545245-5e39748cdf97", // CPT codes: open medical reference book
+  15: "photo-1771574204208-b47e2d863bc5", // eligibility: clinic waiting room
+  16: "photo-1659353889203-0cf1be5cf4e0", // prior authorization: doctor on the phone
+  17: "photo-1778043224190-30a8186c13b9", // CPT codes: medical reference text
   18: "photo-1579532582937-16c108930bf6", // denial codes: page of figures
-  19: "photo-1714976694867-bc0e012fab70", // mental health quick reference: session
-  20: "photo-1758691463384-771db2f192b3", // small practices: physician at desk
-  21: "photo-1758273240403-052b3c99f636", // mental health billing guide: therapist
-  22: "photo-1676313496173-e3b325353087", // modifiers: stethoscope on reference books
-  23: "photo-1758691463620-188ca7c1a04f", // telehealth: video visit
+  19: "photo-1604881991720-f91add269bed", // mental health quick reference: comforting hands
+  20: "photo-1584432810601-6c7f27d2362b", // small practices: physician with stethoscope
+  21: "photo-1592947945242-69312358628b", // mental health billing guide: client in session
+  22: "photo-1771173479042-810085465e49", // modifiers: papers marked with sticky tabs
+  23: "photo-1758521541324-d304c5303fe5", // telehealth: patient on a video call
   24: "photo-1603398938378-e54eab446dde", // urgent care: first-aid supplies
   25: "photo-1521791136064-7986c2920216", // onboarding: handshake
   26: "photo-1709534486708-fb8f94150d0a", // monthly report: calculator on report
@@ -183,31 +189,49 @@ export const BLOG_IMAGES = {
   30: "photo-1772122028843-9139d23af4fb", // physical therapy: therapist treating arm
   31: "photo-1606318313647-137d1f3b4d3c", // rule changes: reviewing printed policy
   32: "photo-1526304640581-d334cdbbf45e", // financial growth: finance
-  33: "photo-1554224155-8d04cb21cd6c", // AR aging: phone and calculator
+  33: "photo-1560221328-12fe60f83ab8", // AR aging: graph on a monitor
   34: "photo-1686061592689-312bbfb5c055", // RCM KPIs: bar chart on screen
   35: "photo-1589330694653-ded6df03f754", // credentialing: certificate with seal
   36: "photo-1686771416282-3888ddaf249b", // choosing a partner: handshake at laptop
-  37: "photo-1666214277657-e60f05c40b04", // high-risk coding: reviewing scans
+  37: "photo-1758574437877-68a1ec5fafc3", // high-risk coding: doctors reviewing x-rays
   38: "photo-1516841273335-e39b37888115", // multi-specialty groups: doctors in hallway
   39: "photo-1517245386807-bb43f82c33c4", // when to outsource: team discussion
   40: "photo-1625225233840-695456021cde", // hidden costs: calculator and pen
 };
 
-// ---- No photo may appear twice --------------------------------------------
+// ---- No photo, and no photo shoot, may appear twice -----------------------
 (function assertUnique() {
-  const seen = new Map();
-  const dupes = [];
-  const add = (id, where) => {
-    if (seen.has(id)) dupes.push(`${id} (${seen.get(id)} and ${where})`);
-    else seen.set(id, where);
-  };
-  for (const [k, id] of Object.entries(HOME_IMAGES)) add(id, `home.${k}`);
+  const entries = [];
+  for (const [k, id] of Object.entries(HOME_IMAGES)) entries.push([id, `home.${k}`]);
   for (const [slug, slots] of Object.entries(SERVICE_IMAGES))
-    for (const [k, id] of Object.entries(slots)) add(id, `service ${slug}.${k}`);
+    for (const [k, id] of Object.entries(slots)) entries.push([id, `service ${slug}.${k}`]);
   for (const [slug, slots] of Object.entries(SPECIALTY_IMAGES))
-    for (const [k, id] of Object.entries(slots)) add(id, `specialty ${slug}.${k}`);
-  for (const [postId, id] of Object.entries(BLOG_IMAGES)) add(id, `blog ${postId}`);
-  if (dupes.length) {
-    throw new Error(`data/page-images.js: photo used more than once:\n  ${dupes.join("\n  ")}`);
+    for (const [k, id] of Object.entries(slots)) entries.push([id, `specialty ${slug}.${k}`]);
+  for (const [postId, id] of Object.entries(BLOG_IMAGES)) entries.push([id, `blog ${postId}`]);
+
+  const problems = [];
+  const seen = new Map();
+  for (const [id, where] of entries) {
+    if (seen.has(id)) problems.push(`${id} is used twice (${seen.get(id)} and ${where})`);
+    else seen.set(id, where);
+  }
+
+  // Upload time from the id: older ids are in seconds, newer ones in milliseconds.
+  const uploaded = (id) => {
+    const t = id.split("-")[1];
+    return t.length <= 10 ? Number(t) * 1000 : Number(t);
+  };
+  const SAME_SHOOT_MS = 60 * 60 * 1000;
+  const byTime = [...seen.entries()].sort((a, b) => uploaded(a[0]) - uploaded(b[0]));
+  for (let i = 1; i < byTime.length; i++) {
+    const [prevId, prevWhere] = byTime[i - 1];
+    const [id, where] = byTime[i];
+    if (uploaded(id) - uploaded(prevId) <= SAME_SHOOT_MS) {
+      problems.push(`${prevWhere} and ${where} are from the same photo shoot (${prevId}, ${id})`);
+    }
+  }
+
+  if (problems.length) {
+    throw new Error(`data/page-images.js:\n  ${problems.join("\n  ")}`);
   }
 })();

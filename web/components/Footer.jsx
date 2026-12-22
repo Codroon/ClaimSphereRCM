@@ -1,10 +1,18 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { Phone, Mail, MapPin, Linkedin, Instagram, Facebook } from 'lucide-react';
 import { companyInfo } from '../data/mock';
+import { socialLinks as SOCIAL } from '../lib/site';
 import { services } from '../data/services';
 import { specialties } from '../data/specialties';
+
+// The current X logo. The icon library only ships the old Twitter bird.
+const XLogo = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+  </svg>
+);
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -33,9 +41,10 @@ const Footer = () => {
   };
 
   const socialLinks = [
-    { icon: Linkedin, href: 'https://www.linkedin.com/company/claimspherercm/', label: 'LinkedIn' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Facebook, href: '#', label: 'Facebook' },
+    { icon: Linkedin, href: SOCIAL.linkedin, label: 'ClaimSphere RCM on LinkedIn', size: 'w-5 h-5' },
+    { icon: Instagram, href: SOCIAL.instagram, label: 'ClaimSphere RCM on Instagram', size: 'w-5 h-5' },
+    { icon: Facebook, href: SOCIAL.facebook, label: 'ClaimSphere RCM on Facebook', size: 'w-5 h-5' },
+    { icon: XLogo, href: SOCIAL.x, label: 'ClaimSphere RCM on X', size: 'w-4 h-4' },
   ];
 
   const columns = [
@@ -72,8 +81,8 @@ const Footer = () => {
             </div>
 
             <p className="text-white/70 mb-6 leading-relaxed max-w-sm">
-              Trusted healthcare revenue cycle management for U.S. providers — maximizing
-              reimbursements and reducing denials.
+              Trusted healthcare revenue cycle management for U.S. providers. We maximize
+              reimbursements and reduce denials.
             </p>
 
             <div className="space-y-3">
@@ -92,14 +101,16 @@ const Footer = () => {
             </div>
 
             <div className="flex items-center gap-3 mt-6">
-              {socialLinks.map((social, index) => (
+              {socialLinks.map((social) => (
                 <a
-                  key={index}
+                  key={social.href}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#50C878] transition-colors duration-300"
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className={social.size} />
                 </a>
               ))}
             </div>

@@ -1,7 +1,7 @@
-// ClaimSphere RCM — per-service detail page content.
+// ClaimSphere RCM: per-service detail page content.
 //
 // Authored in-house. Topic scope was informed by reviewing comparable industry
-// pages, but all wording here is original — do not paste in competitor copy.
+// pages, but all wording here is original; do not paste in competitor copy.
 //
 // NOTE: any figure in `metrics` is a placeholder unless the client has
 // confirmed it. Verify before launch.

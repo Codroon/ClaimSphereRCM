@@ -15,7 +15,7 @@ export const certifications = [
   { id: 3, name: "AHIMA Approved", logo: "AHIMA" }
 ];
 
-// NOTE: placeholder performance figures — confirm each with the client before
+// NOTE: placeholder performance figures; confirm each with the client before
 // launch. The previous "99% Reduction in Denials" entry was removed: a 99%
 // denial reduction is not a defensible claim and would not survive scrutiny.
 export const stats = [
