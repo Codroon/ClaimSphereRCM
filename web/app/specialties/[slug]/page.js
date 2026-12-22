@@ -51,7 +51,7 @@ export default async function Page({ params }) {
   const bizSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
-    name: `ClaimSphere RCM — ${specialty.name} Billing`,
+    name: `${specialty.name} Billing by ClaimSphere RCM`,
     description: content.heroSubtitle || specialty.intro,
     url: `${SITE_URL}/specialties/${specialty.slug}`,
     areaServed: "US",

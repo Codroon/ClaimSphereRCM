@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { submitLead, SMS_CONSENT_NOTE } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 import { toast } from 'sonner';
 
 // Lead form shown in the hero of each service page. Leads are tagged with the
@@ -24,7 +25,7 @@ const ServiceHeroForm = ({ service, title, subtitle }) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitLead(`Service Page — ${service}`, { ...formData, service });
+      await submitLead(`Service Page: ${service}`, { ...formData, service }, e.currentTarget);
       toast.success('Thank you! We will be in touch within 24 hours.', {
         description: 'An RCM specialist will reach out shortly.',
       });
@@ -47,6 +48,7 @@ const ServiceHeroForm = ({ service, title, subtitle }) => {
       <p className="text-gray-500 text-center mt-1.5 mb-5">{subtitle}</p>
 
       <form onSubmit={handleSubmit} className="space-y-3">
+        <Honeypot />
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
             <label htmlFor="shf-name" className="sr-only">Name</label>

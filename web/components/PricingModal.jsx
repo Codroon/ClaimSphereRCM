@@ -18,6 +18,8 @@ import {
   SelectValue,
 } from './ui/select';
 import { toast } from 'sonner';
+import { submitLead } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 
 const PricingModal = ({ isOpen, onClose }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -79,20 +81,11 @@ const PricingModal = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://submit-form.com/l1C0vmLXg', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          _formName: 'Pricing Inquiry',
-          ...formData,
-          solutions: formData.solutions.join(', '),
-        }),
-      });
-
-      if (!response.ok) throw new Error('Submission failed');
+      await submitLead(
+        'Pricing Inquiry',
+        { ...formData, solutions: formData.solutions.join(', ') },
+        e.currentTarget
+      );
 
       toast.success('Thank you for your interest!', {
         description: 'Our team will contact you shortly with pricing details.',
@@ -131,6 +124,7 @@ const PricingModal = ({ isOpen, onClose }) => {
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-5 mt-4">
+          <Honeypot />
           {/* Name Row */}
           <div className="grid grid-cols-2 gap-4">
             <div>

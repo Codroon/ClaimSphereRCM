@@ -159,7 +159,7 @@ const BlogPost = ({ blog }) => {
     <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero — copy left, image right (mirrors service/specialty detail pages) */}
+      {/* Hero: copy left, image right (mirrors service/specialty detail pages) */}
       <section className="relative pt-32 pb-20 lg:pb-24 overflow-hidden bg-gradient-to-br from-[#003366] via-[#00294d] to-[#001a33]">
         <div className="absolute inset-0 opacity-10">
           <div
@@ -223,7 +223,7 @@ const BlogPost = ({ blog }) => {
         </div>
       </section>
 
-      {/* Article — wide white container with clear space above */}
+      {/* Article: wide white container with clear space above */}
       <section className="bg-gray-50 py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-[2rem] shadow-xl ring-1 ring-black/5 overflow-hidden">

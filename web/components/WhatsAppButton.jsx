@@ -4,7 +4,7 @@ import { companyInfo } from '../data/mock';
 // Floating WhatsApp click-to-chat button (bottom-right).
 //
 // NOTE: the number is derived from companyInfo.phone (digits only). WhatsApp
-// requires this line to be a WhatsApp-enabled number — confirm the client's
+// requires this line to be a WhatsApp-enabled number; confirm the client's
 // number is on WhatsApp, otherwise set WHATSAPP_NUMBER to the correct one.
 const WHATSAPP_NUMBER = companyInfo.phone.replace(/\D/g, ''); // e.g. 13074001621
 const PREFILL = 'Hi ClaimSphere RCM, I would like to learn more about your services.';

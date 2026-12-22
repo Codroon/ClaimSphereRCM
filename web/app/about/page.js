@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import { aboutContent } from "@/data/mock";
 
 export const metadata = {
-  title: "About Us — Healthcare RCM Experts",
+  title: "About Our Healthcare RCM Experts",
   description:
-    "Learn about ClaimSphere RCM — our mission, vision, and values, and how we help U.S. healthcare providers optimize revenue cycle performance.",
+    "Learn about ClaimSphere RCM: our mission, vision, and values, and how we help U.S. healthcare providers optimize revenue cycle performance.",
   alternates: { canonical: "/about" },
 };
 

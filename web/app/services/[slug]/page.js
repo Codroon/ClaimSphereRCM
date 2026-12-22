@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   if (!service) return { title: "Service Not Found" };
   const content = serviceContent[slug] || {};
   return {
-    title: `${service.title} — Healthcare RCM Services`,
+    title: `${service.title} for Healthcare Providers`,
     description: content.heroSubtitle || service.description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {

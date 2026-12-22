@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { homeImage } from '../lib/images';
 import { submitLead } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 import { toast } from 'sonner';
 
 // Rotating tail for the headline. Kept short so the h1 never reflows mid-cycle.
@@ -54,7 +55,7 @@ const Hero = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitLead('Hero — Book Free Consultation', formData);
+      await submitLead('Hero: Book Free Consultation', formData, e.currentTarget);
       toast.success('Thank you! We will be in touch within 24 hours.', {
         description: 'An RCM specialist will reach out shortly.',
       });
@@ -112,12 +113,13 @@ const Hero = () => {
 
             <p className="text-base sm:text-lg text-white/75 mb-8 leading-relaxed max-w-xl">
               Improve practice efficiency, reduce claim denials, and shorten payment cycles with
-              ClaimSphere RCM — where certified coders and technology-driven accuracy protect every
+              ClaimSphere RCM, where certified coders and technology-driven accuracy protect every
               dollar your practice earns.
             </p>
 
             {/* Lead form */}
             <form onSubmit={handleSubmit} className="max-w-xl">
+              <Honeypot />
               <div className="grid sm:grid-cols-3 gap-3 mb-3">
                 <Input
                   name="name"
@@ -182,7 +184,7 @@ const Hero = () => {
           </div>
 
           {/* ---------- Right: image + floating metric cards ---------- */}
-          {/* NOTE: placeholder performance figures — replace with the client's
+          {/* NOTE: placeholder performance figures; replace with the client's
               verified numbers before launch. */}
           <div className="hidden lg:block">
             {/* Cards anchor to this wrapper (image width), not the full column,

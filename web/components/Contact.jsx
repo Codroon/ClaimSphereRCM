@@ -6,6 +6,8 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { companyInfo } from '../data/mock';
 import { toast } from 'sonner';
+import { submitLead } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -46,19 +48,7 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://submit-form.com/l1C0vmLXg', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          _formName: 'Schedule Consultation',
-          ...formData,
-        }),
-      });
-
-      if (!response.ok) throw new Error('Submission failed');
+      await submitLead('Schedule Consultation', formData, e.currentTarget);
 
       toast.success('Thank you! We will be in touch within 24 hours.', {
         description: 'A member of our team will reach out shortly.',
@@ -158,6 +148,7 @@ const Contact = () => {
               <p className="text-gray-600 mb-8">Fill out the form and we will get back to you within 24 hours.</p>
 
               <form onSubmit={handleSubmit} className="space-y-5">
+                <Honeypot />
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>

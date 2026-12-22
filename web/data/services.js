@@ -1,4 +1,4 @@
-// ClaimSphere RCM — service offerings.
+// ClaimSphere RCM: service offerings.
 //
 // NOTE: metrics and marketing copy below are placeholder data. Replace with
 // the client's verified numbers before launch.
@@ -13,7 +13,7 @@ export const services = [
       "End-to-end revenue cycle management covering every stage from patient intake through final payment reconciliation.",
     metric: "Full-cycle coverage",
     longDescription:
-      "A complete revenue cycle program run as one connected process. We take ownership of eligibility, charge capture, claim scrubbing, submission, payment posting, and accounts receivable follow-up — so nothing falls between the cracks of separate vendors or internal handoffs.",
+      "A complete revenue cycle program run as one connected process. We take ownership of eligibility, charge capture, claim scrubbing, submission, payment posting, and accounts receivable follow-up, so nothing falls between the cracks of separate vendors or internal handoffs.",
     features: ["Charge capture & reconciliation", "Claim scrubbing & submission", "Payment posting & AR follow-up"],
   },
   {
@@ -23,7 +23,7 @@ export const services = [
     icon: "FileText",
     description:
       "Full-cycle billing that gets claims out accurately the first time and accelerates your reimbursement.",
-    metric: "24–48 hr submission",
+    metric: "24-48 hr submission",
     longDescription:
       "Day-to-day billing operations handled by specialists who know your payers. Charges are reconciled against the schedule, claims go out within one to two business days with payer-specific edits already applied, and every unpaid claim is worked until it is resolved.",
     features: ["Electronic claim submission", "Payer-specific edit rules", "Secondary & tertiary billing"],
@@ -49,7 +49,7 @@ export const services = [
       "Real-time insurance verification that stops denials before they happen and gives patients cost clarity upfront.",
     metric: "98% clean intake",
     longDescription:
-      "Most denials trace back to bad data captured before the visit. We verify demographics and run real-time eligibility and benefits checks against the payer ahead of the appointment, so coverage gaps and authorization requirements surface early — not after the claim is rejected.",
+      "Most denials trace back to bad data captured before the visit. We verify demographics and run real-time eligibility and benefits checks against the payer ahead of the appointment, so coverage gaps and authorization requirements surface early, not after the claim is rejected.",
     features: ["Real-time eligibility & benefits checks", "Prior authorization tracking", "Patient responsibility estimates"],
   },
   {
@@ -61,7 +61,7 @@ export const services = [
       "Root-cause denial analysis and persistent appeals that recover the revenue your practice has already earned.",
     metric: "Up to 40% recovery",
     longDescription:
-      "Denials are tracked by reason code to expose recurring patterns. We work appeals aggressively and feed root-cause fixes back upstream so the same denials stop recurring — turning revenue that would have been written off into revenue collected.",
+      "Denials are tracked by reason code to expose recurring patterns. We work appeals aggressively and feed root-cause fixes back upstream so the same denials stop recurring, turning revenue that would have been written off into revenue collected.",
     features: ["Root-cause denial analysis", "Appeal preparation & submission", "Recurring-issue prevention"],
   },
   {
@@ -96,7 +96,7 @@ export const howItWorks = [
     step: 1,
     title: "Free Consultation & Audit",
     description:
-      "We start with a no-cost review of your current billing operation — where claims are stalling, how your denials trend, and how much revenue is sitting uncollected in aging AR.",
+      "We start with a no-cost review of your current billing operation: where claims are stalling, how your denials trend, and how much revenue is sitting uncollected in aging AR.",
   },
   {
     step: 2,
@@ -108,6 +108,6 @@ export const howItWorks = [
     step: 3,
     title: "Full-Service Billing & Optimization",
     description:
-      "Once live, we run your revenue cycle end to end and keep tuning it — tightening clean-claim rates, shortening days in AR, and reporting on it all transparently.",
+      "Once live, we run your revenue cycle end to end and keep tuning it, tightening clean-claim rates, shortening days in AR, and reporting on it all transparently.",
   },
 ];

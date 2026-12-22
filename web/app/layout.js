@@ -8,11 +8,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ClaimSphere RCM — Trusted Healthcare Revenue Cycle Solutions",
+    default: "ClaimSphere RCM | Trusted Healthcare Revenue Cycle Solutions",
     template: "%s | ClaimSphere RCM",
   },
   description:
-    "ClaimSphere RCM delivers trusted healthcare revenue cycle management for U.S. providers — medical billing, coding, denial management, and credentialing that maximize reimbursements and reduce denials.",
+    "ClaimSphere RCM delivers trusted healthcare revenue cycle management for U.S. providers: medical billing, coding, denial management, and credentialing that maximize reimbursements and reduce denials.",
   keywords: [
     "revenue cycle management",
     "medical billing",
@@ -25,15 +25,15 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "ClaimSphere RCM",
-    title: "ClaimSphere RCM — Trusted Healthcare Revenue Cycle Solutions",
+    title: "ClaimSphere RCM | Trusted Healthcare Revenue Cycle Solutions",
     description:
-      "Trusted healthcare revenue cycle management for U.S. providers — billing, coding, denial management, and credentialing.",
+      "Trusted healthcare revenue cycle management for U.S. providers: billing, coding, denial management, and credentialing.",
     url: SITE_URL,
     images: [{ url: "/logo512.png", width: 512, height: 512, alt: "ClaimSphere RCM" }],
   },
   twitter: {
     card: "summary",
-    title: "ClaimSphere RCM — Trusted Healthcare Revenue Cycle Solutions",
+    title: "ClaimSphere RCM | Trusted Healthcare Revenue Cycle Solutions",
     description:
       "Trusted healthcare revenue cycle management for U.S. providers.",
     images: ["/logo512.png"],

@@ -4,7 +4,7 @@ import { ArrowRight, Phone } from 'lucide-react';
 import { companyInfo } from '../data/mock';
 
 // Closing conversion band. Deliberately a contained navy card on a light
-// section — a full-bleed dark section here would run straight into the dark
+// section, as a full-bleed dark section here would run straight into the dark
 // footer with no visual separation.
 const FinalCta = () => (
   <section className="py-20 lg:py-24 bg-white">

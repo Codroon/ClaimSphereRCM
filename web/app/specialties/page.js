@@ -14,9 +14,9 @@ const iconMap = {
 };
 
 export const metadata = {
-  title: "Specialties We Serve — Medical Billing by Specialty",
+  title: "Specialties We Serve: Medical Billing by Specialty",
   description:
-    "ClaimSphere RCM delivers specialty-specific medical billing and revenue cycle management — from cardiology and orthopedics to mental health, oncology, and more.",
+    "ClaimSphere RCM delivers specialty-specific medical billing and revenue cycle management, from cardiology and orthopedics to mental health, oncology, and more.",
   alternates: { canonical: "/specialties" },
 };
 

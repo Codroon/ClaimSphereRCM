@@ -1,4 +1,4 @@
-// ClaimSphere RCM — specialty-specific billing landing pages.
+// ClaimSphere RCM: specialty-specific billing landing pages.
 // Content is themed placeholder copy modeled on common specialty billing pain
 // points. Replace specifics with verified positioning before launch.
 

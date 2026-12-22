@@ -33,7 +33,7 @@ export const metadata = {
 // NOTE: this is built from the placeholder testimonials in data/mock.js, which
 // means the aggregateRating below is not backed by real reviews. Structured
 // review markup is held to Google's review snippet policy and is a public
-// factual claim — replace these with real, attributable reviews before launch,
+// factual claim. Replace these with real, attributable reviews before launch,
 // or drop the aggregateRating block until they exist. See data/reviews.js for
 // the same decision applied to the on-page rating band.
 const reviewSchema = {
@@ -95,7 +95,7 @@ export default function HomePage() {
         <NationwideReach />
         <Comparison />
         <FreeAudit />
-        {/* Leadership (Team) is hidden for now — re-add before FAQs when the
+        {/* Leadership (Team) is hidden for now; re-add before FAQs when the
             real team photos/bios are ready. Component + data still in place. */}
         {/* <Team /> */}
         <FAQ />

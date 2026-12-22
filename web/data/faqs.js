@@ -3,7 +3,7 @@ export const faqs = [
   {
     question: "What does ClaimSphere RCM actually do?",
     answer:
-      "We manage the full healthcare revenue cycle for providers — from patient registration and eligibility, through coding, claim submission, and scrubbing, to payment posting, denial management, and AR follow-up. In short, we turn the care you deliver into revenue you actually collect.",
+      "We manage the full healthcare revenue cycle for providers, from patient registration and eligibility, through coding, claim submission, and scrubbing, to payment posting, denial management, and AR follow-up. In short, we turn the care you deliver into revenue you actually collect.",
   },
   {
     question: "How is outsourcing billing better than handling it in-house?",
@@ -23,7 +23,7 @@ export const faqs = [
   {
     question: "What specialties do you support?",
     answer:
-      "We support a wide range of specialties — including cardiology, orthopedics, oncology, mental health, primary care, pediatrics, OB/GYN, and many more — with coding expertise tailored to each.",
+      "We support a wide range of specialties, including cardiology, orthopedics, oncology, mental health, primary care, pediatrics, OB/GYN, and many more, with coding expertise tailored to each.",
   },
   {
     question: "How do we get started?",

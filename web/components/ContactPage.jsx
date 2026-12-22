@@ -6,6 +6,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { companyInfo } from '../data/mock';
 import { submitLead } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 import Header from './Header';
 import Footer from './Footer';
 import { toast } from 'sonner';
@@ -35,7 +36,7 @@ const ContactPage = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitLead('Contact Page', formData);
+      await submitLead('Contact Page', formData, e.currentTarget);
       toast.success('Thank you! We will be in touch within 24 hours.', {
         description: 'A member of our team will reach out shortly.',
       });
@@ -133,6 +134,7 @@ const ContactPage = () => {
             {/* Right: form */}
             <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-10">
               <form onSubmit={handleSubmit} className="space-y-5">
+                <Honeypot />
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>

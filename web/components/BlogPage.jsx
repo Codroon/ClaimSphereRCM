@@ -124,7 +124,7 @@ const BlogPage = () => {
                   }`}
                   style={{ transitionDelay: `${400 + index * 100}ms` }}
                 >
-                  {/* Card Header — featured image */}
+                  {/* Card Header: featured image */}
                   <div className="relative h-48 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

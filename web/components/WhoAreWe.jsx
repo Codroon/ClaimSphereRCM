@@ -7,6 +7,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { aboutContent } from '../data/mock';
 import { submitLead } from '../lib/submitLead';
+import Honeypot from './Honeypot';
 import { useReveal } from '../lib/useReveal';
 import { toast } from 'sonner';
 
@@ -41,10 +42,10 @@ const WhoAreWe = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitLead('Who Are We — Free Consultation', {
+      await submitLead('Who Are We: Free Consultation', {
         ...formData,
         problems: selected.length ? selected.join('; ') : 'None selected',
-      });
+      }, e.currentTarget);
       toast.success('Thank you! We will be in touch within 24 hours.', {
         description: 'An RCM specialist will review your practice and reach out.',
       });
@@ -93,13 +94,13 @@ const WhoAreWe = () => {
               <p>
                 Our work goes beyond pushing claims out the door. We strengthen provider-patient
                 billing communication, protect data under HIPAA-compliant handling, and give
-                leadership a clear read on where the practice actually stands financially — so your
+                leadership a clear read on where the practice actually stands financially, so your
                 team can keep its attention on patient care.
               </p>
             </div>
 
             {/* Compact credibility stats */}
-            {/* NOTE: sourced from data/mock.js — confirm with the client before launch. */}
+            {/* NOTE: sourced from data/mock.js; confirm with the client before launch. */}
             <div className="flex flex-wrap gap-8 mb-9">
               <div>
                 <div className="text-3xl font-bold text-[#003366]">{aboutContent.clientsServed}</div>
@@ -136,6 +137,7 @@ const WhoAreWe = () => {
               </h3>
 
               <form onSubmit={handleSubmit}>
+                <Honeypot />
                 {/* Problem checkboxes */}
                 <fieldset className="mb-6">
                   <legend className="sr-only">Billing problems</legend>

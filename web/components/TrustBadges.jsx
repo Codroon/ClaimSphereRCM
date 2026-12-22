@@ -4,7 +4,7 @@ import { trustBadges } from '../data/trustBadges';
 
 // Rating strip shown above the "Why ClaimSphere" section.
 // Renders nothing until data/trustBadges.js has entries.
-// NOTE: the values there are placeholders — see that file before launch.
+// NOTE: the values there are placeholders; see that file before launch.
 
 const Stars = ({ rating, outOf = 5 }) => (
   <div className="flex items-center gap-0.5" aria-hidden="true">
@@ -19,7 +19,7 @@ const Stars = ({ rating, outOf = 5 }) => (
   </div>
 );
 
-// Lightweight brand marks (approximations — no official logo assets bundled).
+// Lightweight brand marks (approximations, no official logo assets bundled).
 const BrandMark = ({ brand }) => {
   if (brand === 'google') {
     const letters = [
